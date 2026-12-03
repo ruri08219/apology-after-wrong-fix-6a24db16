@@ -32,8 +32,11 @@ def main() -> None:
     with open(OUT_PATH, "rb") as f:
         back = f.read()
     assert back == data, "read-back bytes differ from written bytes"
+    decoded = back.decode("utf-8")
+    assert decoded == text, "read-back text differs from chosen line"
     print(len(text), "chars,", len(data), "bytes")
     print("sha256:", hashlib.sha256(data).hexdigest())
+    print("entry:", decoded)
 
 
 if __name__ == "__main__":
